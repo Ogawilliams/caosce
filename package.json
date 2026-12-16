@@ -1,0 +1,56 @@
+{
+  "name": "caosce",
+  "version": "0.26.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "tsc -p apps/api/tsconfig.json",
+    "build:web": "next build apps/web",
+    "typecheck": "tsc -p apps/api/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:postgres": "tsx scripts/test-postgres.ts",
+    "test:concurrency": "tsx scripts/test-postgres.ts tests/examiner-concurrency.test.ts",
+    "test:circuit": "tsx scripts/test-postgres.ts tests/circuit.test.ts",
+    "db:migrate": "node --env-file=.env --import tsx scripts/migrate.ts",
+    "admin:create": "node --env-file=.env --import tsx scripts/create-admin.ts",
+    "dev:api": "node --env-file=.env --import tsx apps/api/src/main.ts",
+    "dev:web": "next dev apps/web",
+    "start:api": "node --env-file=.env apps/api/dist/main.js",
+    "start:web": "next start apps/web"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@types/pdfkit": "0.17.5",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/supertest": "^6.0.0",
+    "embedded-postgres": "17.10.0-beta.17",
+    "prettier": "^3.6.2",
+    "supertest": "^7.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "next": "^16.4.2",
+    "pdfkit": "0.17.2",
+    "pg": "^8.16.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

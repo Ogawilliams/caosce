@@ -1,0 +1,9 @@
+# Results dashboard presentation - release 0.17.1
+
+Results uses a dedicated responsive stylesheet, `apps/web/app/results.css`, alongside the existing React data and action components. Its main area is #F4F7F9, sidebar #0F172A and active Results link #2563EB. Controls have 8px radii and cards 12px, with subtle shadows. Inter variable font is self-hosted in `apps/web/public/fonts` under the included SIL Open Font License; it does not require a Google Fonts or other runtime internet request. Inter is the shared page font; the dashboard theme is scoped to Results to avoid changing other workflow layouts.
+
+The control bar groups the labelled examination selector, actual examination-status badge and existing Refresh/CSV/PDF actions. A yellow Draft badge appears only for draft examinations; other statuses remain accurate. Select styling uses an inline SVG chevron while retaining native keyboard/screen-reader behavior. Downloads preserve their existing accessible names, endpoint calls, full-roster scope, disabled states and error/receipt notices.
+
+An info banner explains station weights, pending results and unpublished status. Populated statistics display the requested blue/green/red gradients, pure white headings/numbers/percentages, 48px numbers and decorative translucent circles. When submitted is zero, all three cards are replaced by a full-width dashed empty state. The summary card uses labelled horizontal values and a native expandable branding/settings row with a rotating SVG chevron. Candidate search, detailed station marks and settings forms remain available below.
+
+No scoring, authentication, authorization, database schema or result download format changed. SVGs are decorative, focus outlines remain available, and cards/actions stack at small widths. Full accessibility acceptance remains a separate operational task.
