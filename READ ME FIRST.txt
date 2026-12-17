@@ -1,22 +1,16 @@
-CAOSCE - Windows practice installation package
+CAOSCE - Windows practice installation
 
-1. Extract the whole ZIP into a permanent folder.
-2. Install Node.js 24+ and Docker Desktop. Start Docker Desktop in Linux-container mode.
-3. Double-click Install CAOSCE.cmd. First setup needs internet.
-4. Choose your administrator username and password when asked.
-5. When setup finishes, double-click Start CAOSCE.cmd.
-6. Open the staff or candidate address printed in the window.
+To start CAOSCE:
+1. Install Node.js 24 or newer and Docker Desktop. Start Docker Desktop in Linux-container mode.
+2. Extract the complete ZIP to a permanent folder on the computer that will hold the exam data.
+3. Double-click Start CAOSCE.cmd. The first start installs and prepares CAOSCE automatically. Follow the prompts to choose the server address and create the administrator account. You do not need to open a terminal or type commands.
+4. When the address appears, open it in a browser. Keep the CAOSCE window and Docker Desktop running during use.
 
-Keep the start window and Docker Desktop open. Press Ctrl+C in that window to stop.
+The first setup needs internet. Later, double-click Start CAOSCE.cmd to run the system. Press Ctrl+C in its window to stop it safely.
 
-Install the server on ONE PC. Other wired PCs connect in their browsers.
-Do not make a separate database installation on every candidate laptop.
-For network use, choose the server's fixed local IP during setup and use that
-same address on every PC. Allow port 3000 on the server's Private firewall profile.
+Install CAOSCE on only one server PC. Other examiner and candidate computers use a browser over the centre's wired network; they do not need their own database installation.
 
-This is a practice package with prerequisites, not a self-contained EXE.
-Clean-PC installation, HTTPS, backups/restoration and wired-LAN acceptance
-must be completed before live examination use.
+For use on the server PC, accept http://localhost:3000. For wired-network use, enter the server PC's fixed local address, such as http://192.168.1.10:3000, then allow TCP port 3000 through the server's Windows Private network firewall. Use the same address on each computer.
 
-Read docs/INSTALL_ON_WINDOWS.md for instructions, limits and remaining work.
-Keep .env private. Never remove Docker database volumes to fix setup problems.
+Keep the .env file and this folder private. Never delete Docker volumes to fix a problem; they contain the exam data. This is a practice package, not yet a signed, self-contained installer approved for live exams. See docs/INSTALL_ON_WINDOWS.md for limits and remaining work.
+
