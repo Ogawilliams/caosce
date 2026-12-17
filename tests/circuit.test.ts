@@ -511,7 +511,7 @@ test(
             )
           ).rows[0].id;
           await pool.query(
-            "UPDATE candidate_attempts SET deadline=clock_timestamp()-interval '1 second',version=version+1 WHERE id=$1",
+            "UPDATE candidate_attempts SET phase='RUNNING',deadline=clock_timestamp()-interval '1 second',remaining_ms=0,version=version+1 WHERE id=$1",
             [attemptId],
           );
           await expect(
